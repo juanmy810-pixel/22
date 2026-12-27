@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi pádel</title>
+<meta name="claude:search" content="Diario de pádel con calendario. Marca los días que juegas, añade una foto a cada uno y personaliza el fondo. Calendario azul como una pista y pelota amarilla.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f7f1df;--oro:#e3bc55;--card:rgba(18,17,14,.84);box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#4a3b12,#0d0c0a 60%) fixed #0d0c0a;color:var(--ink);font-family:Barlow,system-ui,sans-serif}
+#fondo{position:fixed;inset:0;background-size:cover;background-position:center;z-index:-1}
+main{max-width:460px;margin:auto;padding:16px}
+h1,h2{font-family:'Barlow Condensed',sans-serif;margin:0}
+h1{font-size:3.6rem;line-height:.95;color:var(--oro)}
+h2::first-letter{text-transform:uppercase}
+header{display:flex;align-items:center;justify-content:center;gap:10px}
+header h1 br{display:none}
+header img{width:48px;height:48px;cursor:pointer}
+header{text-align:center}
+header #logo{width:64px;height:64px;order:-1;animation:none}
+.bola{position:fixed;z-index:20;pointer-events:none;font-size:22px}
+#toast{position:fixed;z-index:21;left:50%;top:38%;translate:-50% -50%;pointer-events:none;opacity:0;font:700 2.6rem 'Barlow Condensed',sans-serif;color:#181408;background:#e3bc55;border-radius:99px;padding:8px 26px;white-space:nowrap}
+button:active,.btn:active{scale:.93}
+#cuenta{margin-top:8px}
+.card{background:var(--card);border:1px solid #e3bc5540;border-radius:24px;padding:16px;margin-top:12px;backdrop-filter:blur(10px)}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+button,.btn{font:600 1rem Barlow,system-ui,sans-serif;border:1px solid #e3bc5570;border-radius:99px;padding:10px 16px;background:transparent;color:var(--ink);cursor:pointer}
+.ball{background:linear-gradient(135deg,#f6dc8c,#c79a2e);color:#181408;border:0}
+.pista{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center}
+.pista span{font-size:.85rem;color:var(--oro)}
+.pista button{border:1px solid transparent;border-radius:14px;padding:4px 0;min-width:0;height:60px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pista button img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--oro)}
+.pista button img.r{object-fit:contain;border:0;border-radius:0}
+.pista .si{background:#e3bc5524}
+.pista .hoy{color:var(--oro);text-decoration:underline 2px;text-underline-offset:3px}
+.pista .sel{border-color:var(--oro)}
+#vista{width:100%;border-radius:16px;margin-top:12px;display:block}
+details{margin-top:14px;text-align:right}
+summary{list-style:none;display:inline-block;cursor:pointer;font-size:.8rem;padding:6px 10px;border-radius:99px;background:var(--card)}
+details .card{text-align:left}
+input[type=file]{display:none}
+#aviso{margin:8px 0 0;font-weight:600}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="fondo"></div>
+<main>
+<header><img id="logo" alt="Logo: Málaga 22" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3CclipPath%20id%3D%27c%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2746%27/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M4%200h18v100H4zM41%200h18v100H41zM78%200h18v100H78z%27%20fill%3D%27%231778c9%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2746%27%20fill%3D%27none%27%20stroke%3D%27%23e3bc55%27%20stroke-width%3D%275%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2729%27%20fill%3D%27%230c2a57%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27/%3E%3Ctext%20x%3D%2750%27%20y%3D%2762%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%20Black%2CArial%27%20font-weight%3D%27900%27%20font-size%3D%2733%27%20fill%3D%27%23fff%27%3E22%3C/text%3E%3Ccircle%20cx%3D%2779%27%20cy%3D%2779%27%20r%3D%2714%27%20fill%3D%27%23d3ea35%27%20stroke%3D%27%230c2a57%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M68%2071q13%204%2012%2022M78%2065q-1%2015%2015%2017%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27/%3E%3C/svg%3E"><div><h1>Mi<br>pádel</h1><div id="cuenta"></div></div><img id="raqueta" alt="Mi pala" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3Cpattern%20id%3D%27p%27%20width%3D%2714%27%20height%3D%2714%27%20patternUnits%3D%27userSpaceOnUse%27%20patternTransform%3D%27rotate%288%29%27%3E%3Crect%20width%3D%2714%27%20height%3D%2714%27%20fill%3D%27%231d1a10%27/%3E%3Cpath%20d%3D%27M0%200h7v7H0zM7%207h7v7H7z%27%20fill%3D%27%23d9ab34%27/%3E%3C/pattern%3E%3CradialGradient%20id%3D%27l%27%20cx%3D%27.32%27%20cy%3D%27.25%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.55%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%271%27%20stop-opacity%3D%27.6%27/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%27g%27%3E%3Cstop%20stop-color%3D%27%23050505%27/%3E%3Cstop%20offset%3D%27.4%27%20stop-color%3D%27%23555%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230a0a0a%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%27rotate%2838%2050%2050%29%27%3E%3Cpath%20d%3D%27M36%2052L45%2072h10l9-20-9%209H45z%27%20fill%3D%27%231d1a10%27%20stroke%3D%27%23d9ab34%27%20stroke-width%3D%271.5%27/%3E%3Crect%20x%3D%2744%27%20y%3D%2770%27%20width%3D%2712%27%20height%3D%2726%27%20rx%3D%272%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M44%2076l12-4M44%2082l12-4M44%2088l12-4M44%2094l12-4%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27/%3E%3Crect%20x%3D%2743%27%20y%3D%2794%27%20width%3D%2714%27%20height%3D%275%27%20rx%3D%272%27%20fill%3D%27%23d9ab34%27/%3E%3Cpath%20id%3D%27c%27%20d%3D%27M50%204C70%204%2077%2020%2076%2034C75%2052%2060%2064%2050%2064S25%2052%2024%2034C23%2020%2030%204%2050%204Z%27%20fill%3D%27url%28%23p%29%27%20stroke%3D%27%23111%27%20stroke-width%3D%274%27/%3E%3Cpath%20d%3D%27M50%204C70%204%2077%2020%2076%2034C75%2052%2060%2064%2050%2064S25%2052%2024%2034C23%2020%2030%204%2050%204Z%27%20fill%3D%27url%28%23l%29%27/%3E%3Cg%20fill%3D%27%23f8f5ea%27%20stroke%3D%27%23000%27%20stroke-width%3D%27.6%27%3E%3Ccircle%20cx%3D%2739%27%20cy%3D%2716%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%2716%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2716%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%2723%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%2723%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2723%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2759%27%20cy%3D%2723%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2739%27%20cy%3D%2730%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%2730%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2730%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2763%27%20cy%3D%2730%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%2737%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%2737%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2737%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2759%27%20cy%3D%2737%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2767%27%20cy%3D%2737%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2739%27%20cy%3D%2744%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%2744%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2744%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2763%27%20cy%3D%2744%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%2751%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2751%27%20r%3D%271.7%27/%3E%3Ccircle%20cx%3D%2759%27%20cy%3D%2751%27%20r%3D%271.7%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"></header>
+<div class="card">
+ <div class="fila"><button id="ant" aria-label="Mes anterior">‹</button><h2 id="mes"></h2><button id="sig" aria-label="Mes siguiente">›</button></div>
+ <div class="pista" id="cal"></div>
+</div>
+<div class="card">
+ <h2 id="dia"></h2>
+ <img id="vista" alt="Foto del día" hidden>
+ <div class="fila" style="margin-top:10px;justify-content:flex-start">
+  <button id="jugue" class="ball"></button>
+  <label class="btn">Poner foto<input id="foto" type="file" accept="image/*"></label>
+  <button id="quitar">Quitar foto</button>
+ </div>
+ <p id="aviso" role="status"></p>
+</div>
+<details><summary>⚙️ Ajustes</summary><div class="card">
+ <div class="fila" style="justify-content:flex-start" id="colores">
+  <label class="btn">Foto de fondo<input id="ffondo" type="file" accept="image/*"></label>
+  <button id="sinfondo">Quitar fondo</button>
+ </div>
+</div></details>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const clave=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hoy=clave(new Date());
+let datos={dias:{},fondo:''},sel=hoy,ver=new Date(),db=null;ver.setDate(1);
+const aviso=t=>$('aviso').textContent=t;
+function guardar(){
+ const fallo=()=>aviso('No se ha podido guardar. Si cierras la app, este cambio se perderá.');
+ if(!db)return fallo();
+ try{const t=db.transaction('s','readwrite');t.objectStore('s').put(datos,'d');t.onerror=t.onabort=fallo}catch(e){fallo()}
+}
+function pintar(){
+ const y=ver.getFullYear(),m=ver.getMonth();
+ $('mes').textContent=ver.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+ const c=$('cal');c.innerHTML='';
+ for(const l of 'LMXJVSD'){const s=document.createElement('span');s.textContent=l;c.append(s)}
+ for(let i=0;i<(ver.getDay()+6)%7;i++)c.append(document.createElement('div'));
+ for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
+  const k=clave(new Date(y,m,n)),v=datos.dias[k],b=document.createElement('button');
+  b.textContent=n;b.setAttribute('aria-label',n+(v?', jugado':''));
+  if(v){b.className='si';const i=document.createElement('img');i.alt='';i.src=v.foto||$('raqueta').src;if(!v.foto)i.className='r';b.append(i)}
+  if(k===hoy)b.classList.add('hoy');
+  if(k===sel)b.classList.add('sel');
+  b.onclick=()=>{sel=k;aviso('');pintar()};c.append(b);
+ }
+ const pre=clave(ver).slice(0,7),ks=Object.keys(datos.dias);
+ $('cuenta').textContent=ks.filter(k=>k.startsWith(pre)).length+' este mes, '+ks.length+' en total'+(racha()>1?' · 🔥 '+racha()+' semanas seguidas':'');
+ const v=datos.dias[sel];
+ $('dia').textContent=new Date(sel+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ $('jugue').textContent=v?'Desmarcar día':'He jugado';
+ $('vista').hidden=$('quitar').hidden=!(v&&v.foto);
+ if(v&&v.foto)$('vista').src=v.foto;
+ $('fondo').style.backgroundImage=datos.fondo.startsWith('data:')?`url(${datos.fondo})`:'none';
+}
+function leer(input,max,fin){
+ input.onchange=()=>{
+  const f=input.files[0];if(!f)return;
+  const url=URL.createObjectURL(f),img=new Image(),destino=sel;
+  img.onload=()=>{const e=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+   c.width=img.width*e;c.height=img.height*e;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   URL.revokeObjectURL(url);aviso('');fin(c.toDataURL('image/jpeg',.8),destino);guardar();pintar()};
+  img.onerror=()=>aviso('No se puede abrir esa imagen. Prueba con un JPG o PNG.');
+  img.src=url;input.value='';
+ };
+}
+leer($('foto'),1000,(d,k)=>{const nuevo=!datos.dias[k];datos.dias[k]={foto:d};if(nuevo)setTimeout(()=>fiesta(k))});
+leer($('ffondo'),1600,d=>datos.fondo=d);
+$('jugue').onclick=()=>{
+ const v=datos.dias[sel];
+ if(v&&v.foto&&$('jugue').dataset.ok!==sel){$('jugue').dataset.ok=sel;aviso('Se borrará también la foto. Pulsa otra vez para confirmar.');return}
+ delete $('jugue').dataset.ok;aviso('');
+ if(v)delete datos.dias[sel];else datos.dias[sel]={};
+ guardar();pintar();if(!v)fiesta(sel);
+};
+$('quitar').onclick=()=>{datos.dias[sel]={};guardar();pintar()};
+$('sinfondo').onclick=()=>{datos.fondo='';guardar();pintar()};
+$('raqueta').onclick=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('raqueta').animate([{transform:'rotateY(0)'},{transform:'rotateY(360deg)'}],{duration:900,easing:'ease-in-out'})};
+function racha(){
+ const sem=t=>Math.floor((Math.floor(t/864e5)+3)/7),s=new Set(Object.keys(datos.dias).map(k=>sem(Date.parse(k))));
+ let w=sem(Date.parse(hoy)),n=0;if(!s.has(w))w--;while(s.has(w--))n++;return n;
+}
+function fiesta(k){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ for(let i=0;i<36;i++){
+  const b=document.createElement('div');b.className='bola';b.textContent=['🎾','🎾','✨','⭐','🏆'][i%5];
+  b.style.left='50%';b.style.top='45%';document.body.append(b);
+  const a=Math.random()*6.28,r=90+Math.random()*220,x=Math.cos(a)*r,y=Math.sin(a)*r;
+  b.animate([{transform:'none'},{transform:`translate(${x}px,${y}px) rotate(360deg)`,opacity:1,offset:.6},{transform:`translate(${x}px,${y+260}px) rotate(720deg)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>b.remove();
+ }
+ const t=$('toast');t.textContent=['¡Partidazo!','¡Vamos!','¡Por tres!','¡A tope!'][Math.floor(Math.random()*4)];
+ t.animate([{opacity:0,scale:.3},{opacity:1,scale:1.1,offset:.2},{opacity:1,scale:1,offset:.8},{opacity:0,scale:1}],1400);
+ $('raqueta').animate([{rotate:'0deg'},{rotate:'-50deg'},{rotate:'60deg'},{rotate:'0deg'}],600);
+ const c=[...document.querySelectorAll('.pista button')][+k.slice(8)-1];
+ if(c&&k.slice(0,7)===clave(ver).slice(0,7))c.animate([{scale:1},{scale:1.35},{scale:1}],500);
+}
+$('ant').onclick=()=>{ver.setMonth(ver.getMonth()-1);pintar()};
+$('sig').onclick=()=>{ver.setMonth(ver.getMonth()+1);pintar()};
+pintar();
+try{
+ const r=indexedDB.open('mipadel',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('s');
+ r.onsuccess=()=>{const g=r.result.transaction('s').objectStore('s').get('d');
+  g.onsuccess=()=>{db=r.result;if(g.result)datos=g.result;pintar()};
+  g.onerror=()=>aviso('No se han podido cargar tus días. Recarga la página.')};
+ r.onerror=()=>aviso('Este navegador no deja guardar datos.');
+}catch(e){aviso('Este navegador no deja guardar datos.')}
+</script></body></html>
